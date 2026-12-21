@@ -45,21 +45,17 @@
           <button class="tab" data-filter="inprogress">In Progress</button>
           <button class="tab" data-filter="done">Completed</button>
         </div>
-        <label class="ctl">Priority
-          <select id="prioFilter">
-            <option value="all">All priorities</option>
-            <option value="urgent">Urgent</option>
-            <option value="high">High</option>
-            <option value="medium">Medium</option>
-            <option value="low">Low</option>
-          </select>
-        </label>
-        <label class="ctl">Sort
-          <select id="sortBy">
-            <option value="default">Default</option>
-            <option value="priority">Sort by priority</option>
-          </select>
-        </label>
+        <select id="prioFilter" class="tool-select" aria-label="Filter by priority">
+          <option value="all">All priorities</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="sortBy" class="tool-select" aria-label="Sort tasks">
+          <option value="default">Default order</option>
+          <option value="priority">Sort by priority</option>
+        </select>
       </div>
       <div id="taskList" class="task-list" aria-live="polite"></div>
     </section>

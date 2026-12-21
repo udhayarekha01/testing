@@ -5,7 +5,7 @@
   const COLOR = { todo: 'var(--todo)', inprogress: 'var(--progress)', done: 'var(--done)' };
   const PRIO = { low: 'var(--low)', medium: 'var(--medium)', high: 'var(--high)', urgent: 'var(--urgent)' };
   const RANK = { urgent: 0, high: 1, medium: 2, low: 3 };
-  const prioOf = (x) => (Object.prototype.hasOwnProperty.call(PRIO, x.priority) ? x.priority : 'medium');
+  const prioOf = (x) => (Object.hasOwn(PRIO, x.priority) ? x.priority : 'medium');
 
   const ago = (d) => new Date(Date.now() - d * 3600e3).toISOString();
   const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -33,7 +33,8 @@
   let state;
   try { state = JSON.parse(localStorage.getItem(STORE)); } catch { state = null; }
   if (!state || !Array.isArray(state.tasks)) state = sample();
-  let filter = 'all', query = '', editingId = null, prioFilter = 'all', sortBy = 'default';
+  let prioFilter = 'all', sortBy = 'default';
+  let filter = 'all', query = '', editingId = null;
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => {
