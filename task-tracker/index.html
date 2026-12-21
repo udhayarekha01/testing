@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow – Task Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">✔</span> TaskFlow</div>
+    <button id="newTaskBtn" class="btn primary">+ New Task</button>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="dash-h">
+      <h2 id="dash-h">Dashboard</h2>
+      <div class="stats" id="stats"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Progress summary</h3>
+          <div class="progress-row">
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="overallBar">
+              <div class="progress-fill" id="overallFill"></div>
+            </div>
+            <strong id="overallPct">0%</strong>
+          </div>
+          <div id="statusBars" class="status-bars"></div>
+        </div>
+        <div class="card">
+          <h3>Recent activity</h3>
+          <ul id="activity" class="activity"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tasks-h">
+      <h2 id="tasks-h">Tasks</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+        <div class="tabs" id="tabs" role="group" aria-label="Filter by status">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="todo">To Do</button>
+          <button class="tab" data-filter="inprogress">In Progress</button>
+          <button class="tab" data-filter="done">Completed</button>
+        </div>
+      </div>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <h3 id="dialogTitle">New Task</h3>
+      <label>Title
+        <input id="fTitle" required maxlength="100">
+      </label>
+      <label>Description
+        <textarea id="fDesc" rows="3" maxlength="500"></textarea>
+      </label>
+      <div class="row">
+        <label>Status
+          <select id="fStatus">
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Completed</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="fPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Due date
+          <input id="fDue" type="date">
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
