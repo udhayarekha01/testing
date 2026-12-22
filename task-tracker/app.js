@@ -3,9 +3,7 @@
   const STORE = 'taskflow.v1';
   const STATUS = { todo: 'To Do', inprogress: 'In Progress', done: 'Completed' };
   const COLOR = { todo: 'var(--todo)', inprogress: 'var(--progress)', done: 'var(--done)' };
-  const PRIO = { low: 'var(--low)', medium: 'var(--medium)', high: 'var(--high)', urgent: 'var(--urgent)' };
-  const RANK = { urgent: 0, high: 1, medium: 2, low: 3 };
-  const prioOf = (x) => (Object.hasOwn(PRIO, x.priority) ? x.priority : 'medium');
+  const PRIO = { low: 'var(--low)', medium: 'var(--medium)', high: 'var(--high)' };
 
   const ago = (d) => new Date(Date.now() - d * 3600e3).toISOString();
   const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -33,7 +31,6 @@
   let state;
   try { state = JSON.parse(localStorage.getItem(STORE)); } catch { state = null; }
   if (!state || !Array.isArray(state.tasks)) state = sample();
-  let prioFilter = 'all', sortBy = 'default';
   let filter = 'all', query = '', editingId = null;
 
   const $ = (id) => document.getElementById(id);
@@ -101,9 +98,7 @@
     const q = query.trim().toLowerCase();
     const list = state.tasks.filter((x) =>
       (filter === 'all' || x.status === filter) &&
-      (prioFilter === 'all' || prioOf(x) === prioFilter) &&
       (!q || (x.title + ' ' + x.description).toLowerCase().includes(q)));
-    if (sortBy === 'priority') list.sort((a, b) => RANK[prioOf(a)] - RANK[prioOf(b)]);
     const box = $('taskList');
     box.replaceChildren();
     if (!list.length) { box.append(el('div', 'empty', 'No tasks found.')); return; }
@@ -116,8 +111,7 @@
       if (x.description) info.append(el('p', null, x.description));
       const meta = el('div', 'meta');
       const st = el('span', 'badge', STATUS[x.status]); st.style.setProperty('--c', COLOR[x.status]);
-      const p = prioOf(x);
-      const pr = el('span', 'badge', p[0].toUpperCase() + p.slice(1)); pr.style.setProperty('--c', PRIO[p]);
+      const pr = el('span', 'badge', x.priority[0].toUpperCase() + x.priority.slice(1)); pr.style.setProperty('--c', PRIO[x.priority]);
       meta.append(st, pr);
       if (x.due) {
         const late = x.status !== 'done' && x.due < today;
@@ -150,7 +144,7 @@
     $('fTitle').value = task ? task.title : '';
     $('fDesc').value = task ? task.description : '';
     $('fStatus').value = task ? task.status : 'todo';
-    $('fPriority').value = task ? prioOf(task) : 'medium';
+    $('fPriority').value = task ? task.priority : 'medium';
     $('fDue').value = task ? task.due : '';
     dlg.showModal();
     $('fTitle').focus();
@@ -179,8 +173,6 @@
   });
 
   $('search').addEventListener('input', (e) => { query = e.target.value; renderTasks(); });
-  $('prioFilter').addEventListener('change', (e) => { prioFilter = e.target.value; renderTasks(); });
-  $('sortBy').addEventListener('change', (e) => { sortBy = e.target.value; renderTasks(); });
   $('tabs').addEventListener('click', (e) => {
     const b = e.target.closest('.tab');
     if (!b) return;
