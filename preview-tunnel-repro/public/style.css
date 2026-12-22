@@ -1,0 +1,10 @@
+body { font-family: Arial, sans-serif; margin: 16px; }
+table { border-collapse: collapse; margin: 8px 0; }
+th, td { border: 1px solid #ccc; padding: 4px 10px; text-align: left; }
+.pass { color: #0a7a2f; font-weight: bold; }
+.fail { color: #b00020; font-weight: bold; }
+.filters { display: flex; align-items: center; gap: 8px; padding: 12px; background: #fff; border: 1px solid #ddd; }
+.filters label { margin: 0; min-width: 90px; }
+.filters select { width: 140px; height: 32px; }
+.req { color: red; }
+.btn { margin-left: auto; background: #20c997; color: #fff; border: 0; padding: 8px 16px; }
